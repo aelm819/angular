@@ -1,0 +1,36 @@
+<main class="auth-container">
+    <h2>{{ esModoLogin() ? 'Iniciar Sesión' : 'Registro de Usuario' }}</h2>
+    @if (mensajeError()) {
+    <p class="error">{{ mensajeError() }}</p>
+    }
+    @if (mensajeExito()) {
+    <p class="exito">{{ mensajeExito() }}</p>
+    }
+    <form (ngSubmit)="enviarFormulario()">
+        <!-- Campos adicionales solo visibles en modo Registro -->
+        @if (!esModoLogin()) {
+        <div>
+            <label>Nombre:</label>
+            <input type="text" [(ngModel)]="userFirstname" name="userFirstname" required />
+        </div>
+        <div>
+            <label>Apellidos:</label>
+            <input type="text" [(ngModel)]="userSurname" name="userSurname" required />
+        </div>
+        }
+        <div>
+            <label>Usuario (Login):</label>
+            <input type="text" [(ngModel)]="userLogin" name="userLogin" required />
+        </div>
+        <div>
+            <label>Contraseña:</label>
+            <input type="password" [(ngModel)]="userPassword" name="userPassword" required />
+        </div>
+        <button type="submit">
+            {{ esModoLogin() ? 'Entrar al Dashboard' : 'Crear Cuenta' }}
+        </button>
+    </form>
+    <button type="button" class="link-btn" (click)="alternarModo()">
+        {{ esModoLogin() ? '¿No tienes cuenta? Regístrate aquí' : '¿Ya tienes cuenta? Inicia sesión' }}
+    </button>
+</main>
