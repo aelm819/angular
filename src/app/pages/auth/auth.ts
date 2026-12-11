@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-// import { AuthService } from '../../services/auth';
+import { AuthService } from '../../services/auth';
 @Component({
     selector: 'app-auth',
     imports: [FormsModule],
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Auth {
-    // private readonly authService = inject(AuthService);
+    private readonly authService = inject(AuthService);
     private readonly router = inject(Router);
     // Controla si mostramos el formulario de Login (true) o Registro (false)
     protected readonly esModoLogin = signal(true);
@@ -30,30 +30,28 @@ export class Auth {
         this.mensajeError.set(null);
         if (this.esModoLogin()) {
             // FLUJO DE LOGIN
-            // this.authService.login({
-            //     userLogin: this.userLogin(),
-            //     userPassword: this.userPassword()
-            // }).subscribe({
-            //     next: () => this.router.navigate(['/dashboard']),
-            //     error: () => this.mensajeError.set('Usuario o contraseña incorrectos.')
-
-
-            // });
+            this.authService.login({
+                userLogin: this.userLogin(),
+                userPassword: this.userPassword()
+            }).subscribe({
+                next: () => this.router.navigate(['/dashboard']),
+                error: () => this.mensajeError.set('Usuario o contraseña incorrectos.')
+            });
         } else {
             // FLUJO DE REGISTRO
-            // this.authService.registrar({
-            //     userFirstname: this.userFirstname(),
-            //     userSurname: this.userSurname(),
-            //     userLogin: this.userLogin(),
-            //     userPassword: this.userPassword()
-            // }).subscribe({
-            //     next: () => {
-            //         this.mensajeExito.set('Usuario registrado correctamente. Ya puedes iniciar sesión.');
-            //         this.esModoLogin.set(true);
-            //         this.userPassword.set('');
-            //     },
-            //     error: () => this.mensajeError.set('No se pudo registrar el usuario (el login puede ya existir).')
-            // });
+            this.authService.registrar({
+                userFirstname: this.userFirstname(),
+                userSurname: this.userSurname(),
+                userLogin: this.userLogin(),
+                userPassword: this.userPassword()
+            }).subscribe({
+                next: () => {
+                    this.mensajeExito.set('Usuario registrado correctamente. Ya puedes iniciar sesión.');
+                    this.esModoLogin.set(true);
+                    this.userPassword.set('');
+                },
+                error: () => this.mensajeError.set('No se pudo registrar el usuario (el login puede ya existir).')
+            });
         }
     }
 }
