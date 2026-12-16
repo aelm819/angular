@@ -10,18 +10,31 @@ import { CreateUser, User } from '../models/user.model';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:3000';
+  private readonly tokenKey = 'todo_jwt_token';
 
   login(credentials: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/auth/login`, credentials)
       .pipe(
         tap((response) => {
-          localStorage.setItem('access_token', response.access_token);
+          localStorage.setItem(this.tokenKey, response.access_token);
         }),
       );
   }
 
   registrar(user: CreateUser): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/users`, user);
+    return this.http.post<User>(`${this.apiUrl}/user`, user);
+  }
+
+  isAuthenticated(): boolean {
+    return Boolean(this.getToken());
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
+
+  logout(): void {
+    localStorage.removeItem(this.tokenKey);
   }
 }

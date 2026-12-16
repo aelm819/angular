@@ -1,4 +1,21 @@
 <main class="dashboard">
+  <button type="button" class="logout-button" (click)="cerrarSesion()">
+    Cerrar Sesión
+  </button>
   <h1>Dashboard</h1>
   <p>Sesión iniciada correctamente.</p>
+  @if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <h2>Mis tareas</h2>
+    @if (tasks().length === 0) {
+      <p>No tienes tareas todavía.</p>
+    } @else {
+      <ul>
+        @for (task of tasks(); track task.idTask) {
+          <li>{{ task.descriptionTask }} @if (task.completedTask) { (completada) }</li>
+        }
+      </ul>
+    }
+  }
 </main>
